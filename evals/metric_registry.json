@@ -1,0 +1,107 @@
+{
+  "city_count": {
+    "metric_name": "city_count",
+    "label": "Cities within",
+    "unit": "cities",
+    "description": "Number of cities inside the region, counted down the administrative hierarchy rather than by re-testing geometry, so it always agrees with the parent shown beside a result. Nested tiers are included: a city counts toward its state and its country alike. Cities are the GeoNames cities15000 set, so this counts settlements of 15,000 people or more; zero means none above that floor, not none at all.",
+    "source": "GeoNames cities15000"
+  },
+  "coastline_km": {
+    "metric_name": "coastline_km",
+    "label": "Coastline length",
+    "unit": "km",
+    "description": "Length of the region's boundary that faces open water, measured on the spheroid from the boundaries this engine draws, by subtracting every border it shares with a neighbouring region or country. Landlocked regions are 0, which is a measurement rather than a gap, so `coastline_km == 0` is how you find them. Treat the number as comparable rather than authoritative: coastline length grows without limit as the ruler gets finer, which is why published national figures disagree with each other by factors of two to five. Measuring every region at a tier on the same linework is what makes ranking them mean something; matching a particular published figure is not something any single number can do. Compare within a tier, not across one: continents, countries and states are measured on Natural Earth 1:50m while counties come from geoBoundaries, whose finer outlines give a county tier that totals about 36% more coastline than the states containing it. That gap is the ruler changing, not the coast.",
+    "source": "Derived from the loaded boundaries (Natural Earth 1:50m; geoBoundaries ADM2 for counties)"
+  },
+  "country_count": {
+    "metric_name": "country_count",
+    "label": "Countries within",
+    "unit": "countries",
+    "description": "Number of countries inside the region, counted down the administrative hierarchy rather than by re-testing geometry, so it always agrees with the parent shown beside a result. Nested tiers are included: a city counts toward its state and its country alike.",
+    "source": "Natural Earth 1:50m"
+  },
+  "county_count": {
+    "metric_name": "county_count",
+    "label": "Counties within",
+    "unit": "counties",
+    "description": "Number of counties inside the region, counted down the administrative hierarchy rather than by re-testing geometry, so it always agrees with the parent shown beside a result. Nested tiers are included: a city counts toward its state and its country alike.",
+    "source": "geoBoundaries"
+  },
+  "elevation_max": {
+    "metric_name": "elevation_max",
+    "label": "Maximum elevation",
+    "unit": "m",
+    "description": "Highest ground elevation in the region. This is the highest cell of a 1 km DEM whose cells are themselves averages, so summits are smoothed and read low: Everest comes out around 8,600 m rather than 8,848 m. It ranks regions correctly but is not a summit height. GMTED2010 30 arc-second DEM, zonal statistics.",
+    "source": "USGS/NGA GMTED2010"
+  },
+  "elevation_mean": {
+    "metric_name": "elevation_mean",
+    "label": "Mean elevation",
+    "unit": "m",
+    "description": "Mean ground elevation above sea level. GMTED2010 30 arc-second DEM, zonal statistics.",
+    "source": "USGS/NGA GMTED2010"
+  },
+  "elevation_min": {
+    "metric_name": "elevation_min",
+    "label": "Minimum elevation",
+    "unit": "m",
+    "description": "Lowest ground elevation in the region. Depressions below sea level read negative, as they should: Egypt bottoms out near -129 m. GMTED2010 30 arc-second DEM, zonal statistics.",
+    "source": "USGS/NGA GMTED2010"
+  },
+  "gdp_nominal": {
+    "metric_name": "gdp_nominal",
+    "label": "GDP (nominal)",
+    "unit": "current US$",
+    "description": "Gross domestic product at market prices in current US dollars, most recent year available per country (World Bank NY.GDP.MKTP.CD). This is the whole economy rather than the figure per person, and it is the nominal one: converted at market exchange rates, not adjusted for what a dollar buys locally. Use gdp_ppp for that comparison, and note the two are in different units, so a threshold means different things to each. Country level only — the World Bank reports nothing below it.",
+    "source": "World Bank"
+  },
+  "gdp_per_capita": {
+    "metric_name": "gdp_per_capita",
+    "label": "GDP per capita",
+    "unit": "current US$",
+    "description": "Gross domestic product per capita in current US dollars, most recent year available per country (World Bank NY.GDP.PCAP.CD).",
+    "source": "World Bank"
+  },
+  "gdp_per_capita_ppp": {
+    "metric_name": "gdp_per_capita_ppp",
+    "label": "GDP per capita (PPP)",
+    "unit": "2021 int$",
+    "description": "Gross domestic product per person at purchasing power parity, in constant 2021 international dollars. Downscaled from reported subnational accounts to a 5 arc-minute grid, then totalled over each region's boundary and divided by the population living inside it. Below the country tier this is the only GDP measure available, and it is not interchangeable with gdp_per_capita: that one is the World Bank's national figure in current US dollars. Coverage is global, but genuinely subnational accounts are reported for only 89 countries; elsewhere the downscaling has no subnational signal, so states differ only by how their population is distributed.",
+    "source": "Kummu et al. 2025, downscaled gridded GDP per capita PPP (CC BY 4.0)"
+  },
+  "gdp_ppp": {
+    "metric_name": "gdp_ppp",
+    "label": "GDP (PPP)",
+    "unit": "2021 int$",
+    "description": "Total economic output inside the region at purchasing power parity, in constant 2021 international dollars, totalled from a 5 arc-minute grid over the region's boundary. This is the same sum that gdp_per_capita_ppp divides by its population, over the same cells, so the two are consistent with each other by construction and their ratio is the population the grid puts inside the boundary. Unlike gdp_nominal it reaches subnational tiers, and unlike gdp_nominal it is at PPP rather than market exchange rates — the two are different units and a threshold means different things to each. It is a gridded total rather than a national account, so it approaches published figures without reproducing them, and the same downscaling limit applies: genuinely subnational accounts exist for 89 countries, and elsewhere a region's share reflects how population is distributed rather than measured output. Two consequences of totalling over a grid, which do not affect the per-capita figure because they cancel in its ratio: a region smaller than a 5 arc-minute cell is credited with that whole cell, so small districts are overstated and two sitting inside one cell can report the same number; and totals do not add up across a tier, because a cell on a border counts toward both sides — summing a country's states overshoots its own total by around 18%, and summing a state's counties overshoots by about 85%, because the smaller and more numerous the regions the more border cells there are to count twice. Compare and rank regions within a tier with it; never add them together, and do not compare a figure at one tier against another.",
+    "source": "Kummu et al. 2025, downscaled gridded GDP per capita PPP (CC BY 4.0)"
+  },
+  "major_river_count": {
+    "metric_name": "major_river_count",
+    "label": "Major rivers",
+    "unit": "rivers",
+    "description": "Distinct main stems of Strahler order 5 or above with a segment midpoint inside the region. Counted by main-stem id, so one river counts once however many segments it has. This counts separate river systems, which favours countries with fragmented coastal drainage over those drained by a few very large basins.",
+    "source": "HydroRIVERS v1.0 (HydroSHEDS)"
+  },
+  "major_river_length_km": {
+    "metric_name": "major_river_length_km",
+    "label": "Major river length",
+    "unit": "km",
+    "description": "Combined length of river reaches of Strahler order 5 or above whose midpoint falls inside the region. Lower orders — modelled headwater and ephemeral channels, which are 95% of HydroRIVERS by length — are excluded, so this measures the recognisable river network rather than total modelled drainage.",
+    "source": "HydroRIVERS v1.0 (HydroSHEDS)"
+  },
+  "population": {
+    "metric_name": "population",
+    "label": "Population",
+    "unit": "people",
+    "description": "Number of inhabitants. At city level this is the GeoNames figure for the settlement itself, not its metropolitan area, so a city can read smaller than the conurbation around it.",
+    "source": "GeoNames (CC BY 4.0)"
+  },
+  "state_count": {
+    "metric_name": "state_count",
+    "label": "States within",
+    "unit": "states",
+    "description": "Number of states inside the region, counted down the administrative hierarchy rather than by re-testing geometry, so it always agrees with the parent shown beside a result. Nested tiers are included: a city counts toward its state and its country alike. Subdivisions come from Natural Earth ADM1, so a region with none there counts zero — which for the handful this affects (uninhabited banks and shoals, Bir Tawil) is the fact rather than a gap.",
+    "source": "Natural Earth 1:50m ADM1"
+  }
+}

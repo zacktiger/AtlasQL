@@ -17,3 +17,6 @@ venv/
 
 # Scratch worktrees checked out under the repo
 .claude/worktrees/
+
+# eval run logs
+evals/results/.log-*

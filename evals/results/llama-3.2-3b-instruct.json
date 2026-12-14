@@ -1,0 +1,3318 @@
+{
+  "label": "llama-3.2-3b-instruct",
+  "model": "llama-3.2-3b-instruct",
+  "mode": "constrained",
+  "n_cases": 100,
+  "load_s": 4.921,
+  "gpu": {
+    "idle_w": 22.41,
+    "mean_w": 33.3,
+    "wh_per_1k_queries": 13.847,
+    "net_wh_per_1k_queries": 4.529,
+    "vram_peak_mib": 3080.0,
+    "wall_s": 149.7
+  },
+  "rows": [
+    {
+      "id": 1,
+      "q": "countries with GDP per capita above 40k",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 40000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.6,
+      "prompt_tokens": 2300,
+      "completion_tokens": 56,
+      "cached_tokens": 2288,
+      "prompt_ms": 159.95,
+      "gen_ms": 1435.027,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 2,
+      "q": "cities above 2000 metres with more than half a million people",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "elevation_max",
+            "op": ">",
+            "value": 2000.0
+          },
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 500000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.663,
+      "prompt_tokens": 2304,
+      "completion_tokens": 68,
+      "cached_tokens": 2286,
+      "prompt_ms": 52.028,
+      "gen_ms": 1606.681,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 3,
+      "q": "top 5 most populous countries",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 5
+      },
+      "latency_s": 1.189,
+      "prompt_tokens": 2297,
+      "completion_tokens": 47,
+      "cached_tokens": 2286,
+      "prompt_ms": 58.199,
+      "gen_ms": 1126.732,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 4,
+      "q": "landlocked countries",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": "<",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "country_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.33,
+      "prompt_tokens": 2294,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.092,
+      "gen_ms": 1262.494,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 5,
+      "q": "states with GDP per capita over 50,000",
+      "tags": [
+        "hard"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 50000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.406,
+      "prompt_tokens": 2301,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 61.315,
+      "gen_ms": 1339.758,
+      "level": false,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 6,
+      "q": "the 10 biggest economies by total GDP",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_ppp",
+            "op": ">",
+            "value": 1000000000000.0
+          }
+        ],
+        "sort_by": "gdp_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.439,
+      "prompt_tokens": 2299,
+      "completion_tokens": 57,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.748,
+      "gen_ms": 1371.199,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 7,
+      "q": "countries with more than 30 states",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "state_count",
+            "op": ">",
+            "value": 30.0
+          }
+        ],
+        "sort_by": "state_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.255,
+      "prompt_tokens": 2298,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 59.749,
+      "gen_ms": 1189.251,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 8,
+      "q": "the 3 lowest-lying countries by minimum elevation",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_min",
+            "op": "<",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "elevation_min",
+        "order": "desc",
+        "top_n": 3
+      },
+      "latency_s": 1.286,
+      "prompt_tokens": 2301,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.503,
+      "gen_ms": 1218.638,
+      "level": true,
+      "conditions": true,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 9,
+      "q": "states with mean elevation over 1.5 km",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "elevation_mean",
+            "op": ">",
+            "value": 1500.0
+          }
+        ],
+        "sort_by": "elevation_mean",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.32,
+      "prompt_tokens": 2301,
+      "completion_tokens": 52,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.149,
+      "gen_ms": 1252.742,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 10,
+      "q": "cities with a population between 1 million and 5 million",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 1000000.0
+          },
+          {
+            "metric": "population",
+            "op": "<",
+            "value": 5000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.697,
+      "prompt_tokens": 2303,
+      "completion_tokens": 68,
+      "cached_tokens": 2286,
+      "prompt_ms": 53.273,
+      "gen_ms": 1639.323,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 11,
+      "q": "countries with more than 20 major rivers and a population under 10 million",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "major_river_count",
+            "op": ">",
+            "value": 20.0
+          },
+          {
+            "metric": "population",
+            "op": "<",
+            "value": 10000000.0
+          }
+        ],
+        "sort_by": "major_river_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.801,
+      "prompt_tokens": 2306,
+      "completion_tokens": 72,
+      "cached_tokens": 2286,
+      "prompt_ms": 53.961,
+      "gen_ms": 1742.924,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 12,
+      "q": "which counties have more than 500 km of coastline",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "county",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": ">",
+            "value": 500.0
+          }
+        ],
+        "sort_by": "coastline_km",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.871,
+      "prompt_tokens": 2301,
+      "completion_tokens": 74,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.572,
+      "gen_ms": 1803.901,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 13,
+      "q": "continents with more than 40 countries",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "continent",
+        "conditions": [
+          {
+            "metric": "country_count",
+            "op": ">",
+            "value": 40.0
+          }
+        ],
+        "sort_by": "country_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.244,
+      "prompt_tokens": 2299,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 61.613,
+      "gen_ms": 1176.664,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 14,
+      "q": "places with PPP GDP per capita above 60000 and mean elevation above 1000 m, ranked by GDP per capita",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita_ppp",
+            "op": ">",
+            "value": 60000.0
+          },
+          {
+            "metric": "elevation_mean",
+            "op": ">",
+            "value": 1000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 2.003,
+      "prompt_tokens": 2315,
+      "completion_tokens": 80,
+      "cached_tokens": 2286,
+      "prompt_ms": 56.617,
+      "gen_ms": 1940.935,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 15,
+      "q": "show me 20 countries with a nominal GDP over 1 trillion dollars",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_nominal",
+            "op": ">",
+            "value": 1000000000000.0
+          }
+        ],
+        "sort_by": "gdp_nominal",
+        "order": "desc",
+        "top_n": 20
+      },
+      "latency_s": 1.502,
+      "prompt_tokens": 2305,
+      "completion_tokens": 57,
+      "cached_tokens": 2286,
+      "prompt_ms": 54.003,
+      "gen_ms": 1441.781,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 16,
+      "q": "mountainous states: max elevation above 4000m, sorted by max elevation",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "elevation_max",
+            "op": ">=",
+            "value": 4000.0
+          }
+        ],
+        "sort_by": "elevation_max",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.321,
+      "prompt_tokens": 2308,
+      "completion_tokens": 52,
+      "cached_tokens": 2286,
+      "prompt_ms": 53.037,
+      "gen_ms": 1263.186,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 17,
+      "q": "regions where the minimum elevation is below sea level",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "continent",
+        "conditions": [
+          {
+            "metric": "elevation_min",
+            "op": "<",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "elevation_min",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.352,
+      "prompt_tokens": 2300,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.576,
+      "gen_ms": 1283.982,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 18,
+      "q": "the 5 least populated states that have more than 10 cities",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "city_count",
+            "op": ">",
+            "value": 10.0
+          },
+          {
+            "metric": "population",
+            "op": "<",
+            "value": 1000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 5
+      },
+      "latency_s": 1.816,
+      "prompt_tokens": 2304,
+      "completion_tokens": 67,
+      "cached_tokens": 2286,
+      "prompt_ms": 52.499,
+      "gen_ms": 1758.445,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 19,
+      "q": "countries with a PPP GDP per capita under 5k, poorest first",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita_ppp",
+            "op": "<",
+            "value": 5000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.696,
+      "prompt_tokens": 2305,
+      "completion_tokens": 60,
+      "cached_tokens": 2286,
+      "prompt_ms": 51.944,
+      "gen_ms": 1638.611,
+      "level": true,
+      "conditions": true,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 20,
+      "q": "cities with more than 2 million inhabitants at over 1,500 m",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 2000000.0
+          },
+          {
+            "metric": "elevation_max",
+            "op": ">=",
+            "value": 1500.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 2.05,
+      "prompt_tokens": 2306,
+      "completion_tokens": 69,
+      "cached_tokens": 2286,
+      "prompt_ms": 53.02,
+      "gen_ms": 1990.2,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 21,
+      "q": "states with over 100 counties",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "county_count",
+            "op": ">",
+            "value": 100.0
+          }
+        ],
+        "sort_by": "county_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.45,
+      "prompt_tokens": 2297,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 69.371,
+      "gen_ms": 1372.52,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 22,
+      "q": "top 15 countries by length of major rivers",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "major_river_length_km",
+            "op": ">",
+            "value": 15000.0
+          }
+        ],
+        "sort_by": "major_river_length_km",
+        "order": "desc",
+        "top_n": 15
+      },
+      "latency_s": 1.653,
+      "prompt_tokens": 2300,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 74.712,
+      "gen_ms": 1573.54,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 23,
+      "q": "find countries that have at least 1000 km of coastline and GDP per capita over $30,000",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": ">",
+            "value": 1000.0
+          },
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 30000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 2.139,
+      "prompt_tokens": 2312,
+      "completion_tokens": 77,
+      "cached_tokens": 2286,
+      "prompt_ms": 56.189,
+      "gen_ms": 2077.085,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 24,
+      "q": "which states have more than 50 cities and a mean elevation below 200 m?",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "city_count",
+            "op": ">",
+            "value": 50.0
+          },
+          {
+            "metric": "elevation_mean",
+            "op": "<",
+            "value": 200.0
+          }
+        ],
+        "sort_by": "city_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.755,
+      "prompt_tokens": 2308,
+      "completion_tokens": 68,
+      "cached_tokens": 2286,
+      "prompt_ms": 58.662,
+      "gen_ms": 1690.998,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 25,
+      "q": "countries with fewer than 100k people",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": "<",
+            "value": 100.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.595,
+      "prompt_tokens": 2299,
+      "completion_tokens": 55,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.198,
+      "gen_ms": 1526.533,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 26,
+      "q": "economies bigger than 500 billion PPP dollars",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_ppp",
+            "op": ">",
+            "value": 50000000000.0
+          }
+        ],
+        "sort_by": "gdp_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.757,
+      "prompt_tokens": 2301,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.904,
+      "gen_ms": 1688.204,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 27,
+      "q": "high places: mean elevation above 3 km",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "auto",
+        "conditions": [
+          {
+            "metric": "elevation_mean",
+            "op": ">",
+            "value": 3000.0
+          }
+        ],
+        "sort_by": "elevation_mean",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.394,
+      "prompt_tokens": 2300,
+      "completion_tokens": 52,
+      "cached_tokens": 2286,
+      "prompt_ms": 63.646,
+      "gen_ms": 1325.314,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 28,
+      "q": "counties with a population above 1M, ranked by population",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "county",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 1000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.317,
+      "prompt_tokens": 2304,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 57.915,
+      "gen_ms": 1254.436,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 29,
+      "q": "the 25 most populous cities",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 2500000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 25
+      },
+      "latency_s": 1.305,
+      "prompt_tokens": 2297,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 63.846,
+      "gen_ms": 1236.2,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 30,
+      "q": "countries where nominal GDP exceeds 2 trillion USD, biggest first",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_nominal",
+            "op": ">=",
+            "value": 2000000000000.0
+          }
+        ],
+        "sort_by": "gdp_nominal",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.511,
+      "prompt_tokens": 2303,
+      "completion_tokens": 57,
+      "cached_tokens": 2286,
+      "prompt_ms": 57.978,
+      "gen_ms": 1447.756,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 31,
+      "q": "states with a PPP GDP over 100 billion",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_ppp",
+            "op": ">",
+            "value": 100000000000.0
+          }
+        ],
+        "sort_by": "gdp_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.488,
+      "prompt_tokens": 2300,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 63.426,
+      "gen_ms": 1418.789,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 32,
+      "q": "countries with no major rivers",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "major_river_count",
+            "op": "==",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "major_river_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.487,
+      "prompt_tokens": 2296,
+      "completion_tokens": 54,
+      "cached_tokens": 2286,
+      "prompt_ms": 63.009,
+      "gen_ms": 1418.676,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 33,
+      "q": "show countries w/ gdp per cap > 15k & pop > 50m",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 15000.0
+          },
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 50000000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.976,
+      "prompt_tokens": 2309,
+      "completion_tokens": 75,
+      "cached_tokens": 2286,
+      "prompt_ms": 61.766,
+      "gen_ms": 1909.311,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 34,
+      "q": "the 10 lowest states by mean elevation that still have a coast",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "elevation_mean",
+            "op": "<",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "elevation_mean",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.33,
+      "prompt_tokens": 2304,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 61.204,
+      "gen_ms": 1263.927,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 35,
+      "q": "countries whose highest point is over 8000 metres",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_max",
+            "op": ">",
+            "value": 8000.0
+          }
+        ],
+        "sort_by": "elevation_max",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.429,
+      "prompt_tokens": 2301,
+      "completion_tokens": 52,
+      "cached_tokens": 2286,
+      "prompt_ms": 64.941,
+      "gen_ms": 1359.262,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 36,
+      "q": "continents with over 1 billion people",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "continent",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 1000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.329,
+      "prompt_tokens": 2299,
+      "completion_tokens": 53,
+      "cached_tokens": 2286,
+      "prompt_ms": 63.7,
+      "gen_ms": 1260.879,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 37,
+      "q": "cities richer than 70,000 dollars per head",
+      "tags": [
+        "hard"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 70000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.498,
+      "prompt_tokens": 2301,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.192,
+      "gen_ms": 1433.647,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 38,
+      "q": "states with more than 3 major rivers, top 7 by river count",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "major_river_count",
+            "op": ">",
+            "value": 3.0
+          }
+        ],
+        "sort_by": "major_river_count",
+        "order": "desc",
+        "top_n": 7
+      },
+      "latency_s": 1.308,
+      "prompt_tokens": 2306,
+      "completion_tokens": 53,
+      "cached_tokens": 2286,
+      "prompt_ms": 51.372,
+      "gen_ms": 1251.544,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 39,
+      "q": "regions with GDP per capita above 25k and population above 20 million",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 25000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.419,
+      "prompt_tokens": 2306,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 51.415,
+      "gen_ms": 1363.319,
+      "level": false,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 40,
+      "q": "the 8 coldest... sorry, highest countries by average elevation",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_mean",
+            "op": ">",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "elevation_mean",
+        "order": "desc",
+        "top_n": 8
+      },
+      "latency_s": 1.266,
+      "prompt_tokens": 2304,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 51.044,
+      "gen_ms": 1210.208,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 41,
+      "q": "nations with more than 100 million people",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 100000000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.414,
+      "prompt_tokens": 2300,
+      "completion_tokens": 57,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.607,
+      "gen_ms": 1348.627,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 42,
+      "q": "provinces higher than 2500 m on average",
+      "tags": [
+        "synonym"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_mean",
+            "op": ">",
+            "value": 2500.0
+          }
+        ],
+        "sort_by": "elevation_mean",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.343,
+      "prompt_tokens": 2301,
+      "completion_tokens": 52,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.389,
+      "gen_ms": 1277.193,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 43,
+      "q": "cities above 10,000 feet",
+      "tags": [
+        "units",
+        "hard"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "elevation_max",
+            "op": ">",
+            "value": 10000.0
+          }
+        ],
+        "sort_by": "elevation_max",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.321,
+      "prompt_tokens": 2298,
+      "completion_tokens": 52,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.309,
+      "gen_ms": 1255.866,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 44,
+      "q": "top three countries by coastline",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": ">",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "coastline_km",
+        "order": "desc",
+        "top_n": 3
+      },
+      "latency_s": 1.319,
+      "prompt_tokens": 2296,
+      "completion_tokens": 53,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.076,
+      "gen_ms": 1254.504,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 45,
+      "q": "a dozen smallest countries by population",
+      "tags": [
+        "hard"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 10000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 12
+      },
+      "latency_s": 1.391,
+      "prompt_tokens": 2297,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.381,
+      "gen_ms": 1324.955,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 46,
+      "q": "countries with between 5 and 10 million people",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 5000000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.415,
+      "prompt_tokens": 2301,
+      "completion_tokens": 57,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.48,
+      "gen_ms": 1350.07,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 47,
+      "q": "which countries have more than 1,000 cities?",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "city_count",
+            "op": ">",
+            "value": 1000.0
+          }
+        ],
+        "sort_by": "city_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.75,
+      "prompt_tokens": 2302,
+      "completion_tokens": 71,
+      "cached_tokens": 2286,
+      "prompt_ms": 61.315,
+      "gen_ms": 1683.36,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 48,
+      "q": "states with no coastline",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": "==",
+            "value": 0.0
+          }
+        ],
+        "sort_by": null,
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.262,
+      "prompt_tokens": 2295,
+      "completion_tokens": 50,
+      "cached_tokens": 2286,
+      "prompt_ms": 59.478,
+      "gen_ms": 1197.493,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 49,
+      "q": "countries with fewer than 5 states",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "state_count",
+            "op": "<",
+            "value": 5.0
+          }
+        ],
+        "sort_by": "state_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.252,
+      "prompt_tokens": 2298,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.372,
+      "gen_ms": 1186.82,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 50,
+      "q": "counties with fewer than 1000 residents",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "county",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": "<",
+            "value": 1000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.245,
+      "prompt_tokens": 2300,
+      "completion_tokens": 48,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.62,
+      "gen_ms": 1179.527,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 51,
+      "q": "cities with over 10M people, biggest first",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 10000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.231,
+      "prompt_tokens": 2301,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 61.866,
+      "gen_ms": 1164.683,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 52,
+      "q": "the 5 richest countries per head",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 10000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 5
+      },
+      "latency_s": 1.406,
+      "prompt_tokens": 2298,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.133,
+      "gen_ms": 1341.542,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 53,
+      "q": "the poorest 10 states by PPP income per person",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita_ppp",
+            "op": ">",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "gdp_per_capita_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.482,
+      "prompt_tokens": 2301,
+      "completion_tokens": 59,
+      "cached_tokens": 2287,
+      "prompt_ms": 60.591,
+      "gen_ms": 1416.589,
+      "level": true,
+      "conditions": true,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 54,
+      "q": "countries with a GDP of more than $3.5 trillion",
+      "tags": [
+        "units"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_nominal",
+            "op": ">",
+            "value": 3500000000000.0
+          }
+        ],
+        "sort_by": "gdp_nominal",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.413,
+      "prompt_tokens": 2303,
+      "completion_tokens": 57,
+      "cached_tokens": 2286,
+      "prompt_ms": 50.747,
+      "gen_ms": 1357.418,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 55,
+      "q": "states with a PPP economy larger than 1 trillion international dollars",
+      "tags": [
+        "units"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_ppp",
+            "op": ">",
+            "value": 1000000000000.0
+          }
+        ],
+        "sort_by": "gdp_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.413,
+      "prompt_tokens": 2303,
+      "completion_tokens": 57,
+      "cached_tokens": 2286,
+      "prompt_ms": 50.847,
+      "gen_ms": 1357.26,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 56,
+      "q": "countries whose lowest point is below -50 m",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_min",
+            "op": "<",
+            "value": -50.0
+          }
+        ],
+        "sort_by": "elevation_min",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.289,
+      "prompt_tokens": 2300,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.596,
+      "gen_ms": 1223.231,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 57,
+      "q": "states that dip below sea level",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_min",
+            "op": "<",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "elevation_min",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.338,
+      "prompt_tokens": 2297,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.191,
+      "gen_ms": 1273.265,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 58,
+      "q": "countries with a highest point under 500 m",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_max",
+            "op": ">",
+            "value": 500.0
+          }
+        ],
+        "sort_by": "elevation_max",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.304,
+      "prompt_tokens": 2300,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.139,
+      "gen_ms": 1239.175,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 59,
+      "q": "flat countries: max elevation below 1 km and mean elevation below 200 m",
+      "tags": [
+        "units"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_max",
+            "op": "<",
+            "value": 1000.0
+          }
+        ],
+        "sort_by": "elevation_max",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.329,
+      "prompt_tokens": 2307,
+      "completion_tokens": 52,
+      "cached_tokens": 2286,
+      "prompt_ms": 51.923,
+      "gen_ms": 1272.364,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 60,
+      "q": "countries with more than 10,000 km of major rivers",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "major_river_length_km",
+            "op": ">",
+            "value": 10000.0
+          }
+        ],
+        "sort_by": "major_river_length_km",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.381,
+      "prompt_tokens": 2303,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 50.567,
+      "gen_ms": 1326.15,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 61,
+      "q": "states with at least 5 major rivers and over 1500 km of coastline",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "major_river_count",
+            "op": ">",
+            "value": 5.0
+          },
+          {
+            "metric": "coastline_km",
+            "op": ">=",
+            "value": 1500.0
+          }
+        ],
+        "sort_by": "major_river_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.819,
+      "prompt_tokens": 2307,
+      "completion_tokens": 74,
+      "cached_tokens": 2286,
+      "prompt_ms": 52.132,
+      "gen_ms": 1762.256,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 62,
+      "q": "continents ranked by coastline length",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "continent",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": ">",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "coastline_km",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.341,
+      "prompt_tokens": 2297,
+      "completion_tokens": 53,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.002,
+      "gen_ms": 1276.68,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 63,
+      "q": "continents with more than 1000 states",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "continent",
+        "conditions": [
+          {
+            "metric": "state_count",
+            "op": ">",
+            "value": 1000.0
+          }
+        ],
+        "sort_by": "state_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.249,
+      "prompt_tokens": 2300,
+      "completion_tokens": 50,
+      "cached_tokens": 2288,
+      "prompt_ms": 59.99,
+      "gen_ms": 1184.747,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 64,
+      "q": "which continent has the most cities",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "continent",
+        "conditions": [
+          {
+            "metric": "city_count",
+            "op": ">",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "city_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.237,
+      "prompt_tokens": 2297,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.093,
+      "gen_ms": 1172.278,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 65,
+      "q": "countries with over 3000 counties",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "county_count",
+            "op": ">",
+            "value": 3000.0
+          }
+        ],
+        "sort_by": "county_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.258,
+      "prompt_tokens": 2298,
+      "completion_tokens": 50,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.898,
+      "gen_ms": 1191.672,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 66,
+      "q": "states with fewer than 10 counties but more than 1 million people",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "state_count",
+            "op": ">",
+            "value": 1.0
+          },
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 1000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.74,
+      "prompt_tokens": 2305,
+      "completion_tokens": 71,
+      "cached_tokens": 2286,
+      "prompt_ms": 50.904,
+      "gen_ms": 1683.942,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 67,
+      "q": "pop > 1e6 cities",
+      "tags": [
+        "informal"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 1000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.255,
+      "prompt_tokens": 2298,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.297,
+      "gen_ms": 1189.865,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 68,
+      "q": "countrys with gdp/capita under 1000$",
+      "tags": [
+        "informal"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": "<",
+            "value": 1000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.387,
+      "prompt_tokens": 2305,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 51.779,
+      "gen_ms": 1329.941,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 69,
+      "q": "show me the 50 highest cities",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "city_count",
+            "op": ">",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "city_count",
+        "order": "desc",
+        "top_n": 50
+      },
+      "latency_s": 1.249,
+      "prompt_tokens": 2298,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.677,
+      "gen_ms": 1183.47,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 70,
+      "q": "low-lying cities under 10 m elevation with over 1 million people",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "elevation_min",
+            "op": "<",
+            "value": 10.0
+          },
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 1000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.681,
+      "prompt_tokens": 2306,
+      "completion_tokens": 68,
+      "cached_tokens": 2286,
+      "prompt_ms": 52.223,
+      "gen_ms": 1623.998,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 71,
+      "q": "cities with PPP GDP per capita below 3,000 and population above 2 million",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita_ppp",
+            "op": "<",
+            "value": 3000.0
+          },
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 2000000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.929,
+      "prompt_tokens": 2308,
+      "completion_tokens": 79,
+      "cached_tokens": 2286,
+      "prompt_ms": 52.371,
+      "gen_ms": 1871.844,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 72,
+      "q": "list countries where population is above 20M and GDP per capita is below 2k, most populous first",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 20000000.0
+          },
+          {
+            "metric": "gdp_per_capita",
+            "op": "<",
+            "value": 2000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 2.125,
+      "prompt_tokens": 2313,
+      "completion_tokens": 87,
+      "cached_tokens": 2286,
+      "prompt_ms": 52.833,
+      "gen_ms": 2067.185,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 73,
+      "q": "regions with more than 50 million inhabitants",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">",
+            "value": 1000000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.417,
+      "prompt_tokens": 2299,
+      "completion_tokens": 57,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.118,
+      "gen_ms": 1351.441,
+      "level": false,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 74,
+      "q": "anywhere with a coastline longer than 5000 km",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "auto",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": ">",
+            "value": 5000.0
+          }
+        ],
+        "sort_by": "coastline_km",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.344,
+      "prompt_tokens": 2302,
+      "completion_tokens": 54,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.594,
+      "gen_ms": 1278.784,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 75,
+      "q": "places with more than 10 major rivers",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "major_river_count",
+            "op": ">",
+            "value": 10.0
+          }
+        ],
+        "sort_by": "major_river_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.319,
+      "prompt_tokens": 2299,
+      "completion_tokens": 53,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.117,
+      "gen_ms": 1254.358,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 76,
+      "q": "top 20 regions by PPP GDP",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_ppp",
+            "op": ">",
+            "value": 1000000000.0
+          }
+        ],
+        "sort_by": "gdp_ppp",
+        "order": "desc",
+        "top_n": 20
+      },
+      "latency_s": 1.396,
+      "prompt_tokens": 2298,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.287,
+      "gen_ms": 1330.706,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 77,
+      "q": "countries with nominal GDP under 1 billion dollars",
+      "tags": [
+        "units"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_nominal",
+            "op": "<",
+            "value": 1000000000.0
+          }
+        ],
+        "sort_by": "gdp_nominal",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.402,
+      "prompt_tokens": 2300,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.466,
+      "gen_ms": 1336.996,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 78,
+      "q": "states whose PPP GDP per capita exceeds $80k, ranked from richest",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita_ppp",
+            "op": ">",
+            "value": 80000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.493,
+      "prompt_tokens": 2305,
+      "completion_tokens": 60,
+      "cached_tokens": 2286,
+      "prompt_ms": 51.297,
+      "gen_ms": 1437.096,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 79,
+      "q": "countries with a mean elevation of more than 1,200 metres and a population above 30 million",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_mean",
+            "op": ">",
+            "value": 1200.0
+          },
+          {
+            "metric": "population",
+            "op": ">=",
+            "value": 30000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.712,
+      "prompt_tokens": 2311,
+      "completion_tokens": 69,
+      "cached_tokens": 2286,
+      "prompt_ms": 52.333,
+      "gen_ms": 1654.58,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 80,
+      "q": "countries with over 500 km of coast, GDP per capita over 20k and population under 5 million",
+      "tags": [
+        "three_conditions"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": ">",
+            "value": 500000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.396,
+      "prompt_tokens": 2313,
+      "completion_tokens": 55,
+      "cached_tokens": 2288,
+      "prompt_ms": 52.605,
+      "gen_ms": 1338.253,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 81,
+      "q": "landlocked countries with more than 10 million people",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_nominal",
+            "op": ">",
+            "value": 10000000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.406,
+      "prompt_tokens": 2301,
+      "completion_tokens": 53,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.903,
+      "gen_ms": 1339.044,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 82,
+      "q": "the 4 counties with the longest coastline",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "county",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": ">",
+            "value": 1000.0
+          }
+        ],
+        "sort_by": "coastline_km",
+        "order": "desc",
+        "top_n": 4
+      },
+      "latency_s": 1.524,
+      "prompt_tokens": 2299,
+      "completion_tokens": 54,
+      "cached_tokens": 2286,
+      "prompt_ms": 60.764,
+      "gen_ms": 1457.676,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 83,
+      "q": "least populous continents",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "continent",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": "<",
+            "value": 1000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.252,
+      "prompt_tokens": 2294,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 54.256,
+      "gen_ms": 1191.513,
+      "level": true,
+      "conditions": true,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 84,
+      "q": "countries sorted by number of states, fewest first",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "state_count",
+            "op": "<",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "state_count",
+        "order": "asc",
+        "top_n": 10
+      },
+      "latency_s": 1.37,
+      "prompt_tokens": 2301,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 61.721,
+      "gen_ms": 1302.158,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 85,
+      "q": "states where maximum elevation tops 6,000 m",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_max",
+            "op": ">",
+            "value": 6000.0
+          }
+        ],
+        "sort_by": "elevation_max",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.97,
+      "prompt_tokens": 2301,
+      "completion_tokens": 73,
+      "cached_tokens": 2286,
+      "prompt_ms": 61.253,
+      "gen_ms": 1902.83,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 86,
+      "q": "countries with GDP per capita (PPP) of at least 100,000",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita_ppp",
+            "op": ">=",
+            "value": 100000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.621,
+      "prompt_tokens": 2306,
+      "completion_tokens": 61,
+      "cached_tokens": 2286,
+      "prompt_ms": 52.802,
+      "gen_ms": 1562.903,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 87,
+      "q": "cities with more than 0.5 million people at an average elevation below 100 metres",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 500000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.298,
+      "prompt_tokens": 2309,
+      "completion_tokens": 48,
+      "cached_tokens": 2286,
+      "prompt_ms": 70.096,
+      "gen_ms": 1223.193,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 88,
+      "q": "states with more than 20 million people sorted by mean elevation, highest first",
+      "tags": [
+        "sort_other"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 20000000.0
+          }
+        ],
+        "sort_by": "elevation_mean",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.456,
+      "prompt_tokens": 2306,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 52.82,
+      "gen_ms": 1397.831,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 89,
+      "q": "countries with a population over 1.4 billion",
+      "tags": [
+        "units"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 1400000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.296,
+      "prompt_tokens": 2301,
+      "completion_tokens": 50,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.283,
+      "gen_ms": 1228.663,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 90,
+      "q": "nations producing more than 25 trillion dollars of GDP",
+      "tags": [
+        "units"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_nominal",
+            "op": ">",
+            "value": 2500000000000000.0
+          }
+        ],
+        "sort_by": "gdp_nominal",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.517,
+      "prompt_tokens": 2302,
+      "completion_tokens": 58,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.745,
+      "gen_ms": 1449.355,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 91,
+      "q": "provinces with a total PPP GDP under 10 billion",
+      "tags": [
+        "synonym"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_ppp",
+            "op": "<",
+            "value": 10000000000.0
+          }
+        ],
+        "sort_by": "gdp_ppp",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.445,
+      "prompt_tokens": 2302,
+      "completion_tokens": 56,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.746,
+      "gen_ms": 1377.783,
+      "level": false,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 92,
+      "q": "counties with more than 2 million inhabitants, top 15",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "county",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 2000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 15
+      },
+      "latency_s": 1.272,
+      "prompt_tokens": 2304,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 55.627,
+      "gen_ms": 1210.962,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 93,
+      "q": "Which countries have a maximum elevation above 2 km and fewer than 1 million people?",
+      "tags": [
+        "units"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "elevation_max",
+            "op": ">",
+            "value": 2000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.333,
+      "prompt_tokens": 2309,
+      "completion_tokens": 51,
+      "cached_tokens": 2286,
+      "prompt_ms": 57.407,
+      "gen_ms": 1270.642,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 94,
+      "q": "countries over 50 cities, under 10 major rivers",
+      "tags": [
+        "informal"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "city_count",
+            "op": ">",
+            "value": 50.0
+          },
+          {
+            "metric": "major_river_count",
+            "op": "<",
+            "value": 10.0
+          }
+        ],
+        "sort_by": "city_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.77,
+      "prompt_tokens": 2302,
+      "completion_tokens": 69,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.512,
+      "gen_ms": 1702.311,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 95,
+      "q": "states with more than 500 cities",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "city_count",
+            "op": ">",
+            "value": 500.0
+          }
+        ],
+        "sort_by": "city_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.283,
+      "prompt_tokens": 2298,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.678,
+      "gen_ms": 1215.441,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 96,
+      "q": "the single most populous state",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "state",
+        "conditions": [
+          {
+            "metric": "population",
+            "op": ">",
+            "value": 100000000.0
+          }
+        ],
+        "sort_by": "population",
+        "order": "desc",
+        "top_n": 1
+      },
+      "latency_s": 1.287,
+      "prompt_tokens": 2296,
+      "completion_tokens": 49,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.695,
+      "gen_ms": 1218.102,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 97,
+      "q": "countries where major rivers total more than 50,000 km, sorted by river count",
+      "tags": [
+        "sort_other"
+      ],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "major_river_length_km",
+            "op": ">",
+            "value": 50000.0
+          }
+        ],
+        "sort_by": "major_river_count",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.42,
+      "prompt_tokens": 2308,
+      "completion_tokens": 55,
+      "cached_tokens": 2286,
+      "prompt_ms": 56.432,
+      "gen_ms": 1359.197,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 98,
+      "q": "what are the 30 lowest cities by elevation",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "city",
+        "conditions": [
+          {
+            "metric": "elevation_min",
+            "op": ">",
+            "value": 0.0
+          }
+        ],
+        "sort_by": "elevation_min",
+        "order": "asc",
+        "top_n": 30
+      },
+      "latency_s": 1.859,
+      "prompt_tokens": 2300,
+      "completion_tokens": 72,
+      "cached_tokens": 2286,
+      "prompt_ms": 62.949,
+      "gen_ms": 1791.138,
+      "level": true,
+      "conditions": false,
+      "ranking": false,
+      "top_n": true,
+      "exact": false
+    },
+    {
+      "id": 99,
+      "q": "continents with more than 100,000 km of coastline",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "continent",
+        "conditions": [
+          {
+            "metric": "coastline_km",
+            "op": ">",
+            "value": 100000.0
+          }
+        ],
+        "sort_by": "coastline_km",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 1.403,
+      "prompt_tokens": 2303,
+      "completion_tokens": 54,
+      "cached_tokens": 2286,
+      "prompt_ms": 57.374,
+      "gen_ms": 1339.68,
+      "level": true,
+      "conditions": true,
+      "ranking": true,
+      "top_n": true,
+      "exact": true
+    },
+    {
+      "id": 100,
+      "q": "countries with a GDP per person between 10k and 20k",
+      "tags": [],
+      "valid": true,
+      "error": null,
+      "output": {
+        "level": "country",
+        "conditions": [
+          {
+            "metric": "gdp_per_capita",
+            "op": ">=",
+            "value": 10000.0
+          }
+        ],
+        "sort_by": "gdp_per_capita",
+        "order": "desc",
+        "top_n": 10
+      },
+      "latency_s": 3.582,
+      "prompt_tokens": 2305,
+      "completion_tokens": 58,
+      "cached_tokens": 2286,
+      "prompt_ms": 145.507,
+      "gen_ms": 1403.309,
+      "level": true,
+      "conditions": false,
+      "ranking": true,
+      "top_n": true,
+      "exact": false
+    }
+  ],
+  "summary": {
+    "n": 100,
+    "valid_pct": 100.0,
+    "exact_pct": 57.0,
+    "level_pct": 86.0,
+    "conditions_pct": 72.0,
+    "ranking_pct": 83.0,
+    "top_n_pct": 100.0,
+    "latency_p50_s": 1.41,
+    "latency_p95_s": 2.0,
+    "latency_max_s": 3.58,
+    "prompt_tokens_mean": 2302,
+    "completion_tokens_mean": 57.0,
+    "cached_share": 0.993,
+    "decode_tok_s": 40.4,
+    "by_category": {
+      "unranked": {
+        "n": 67,
+        "exact_pct": 53.7
+      },
+      "single_condition": {
+        "n": 77,
+        "exact_pct": 61.0
+      },
+      "level_country": {
+        "n": 43,
+        "exact_pct": 67.4
+      },
+      "multi_condition": {
+        "n": 23,
+        "exact_pct": 43.5
+      },
+      "level_city": {
+        "n": 13,
+        "exact_pct": 38.5
+      },
+      "ranked": {
+        "n": 33,
+        "exact_pct": 63.6
+      },
+      "level_state": {
+        "n": 22,
+        "exact_pct": 45.5
+      },
+      "tag_hard": {
+        "n": 4,
+        "exact_pct": 0.0
+      },
+      "level_auto": {
+        "n": 10,
+        "exact_pct": 30.0
+      },
+      "level_county": {
+        "n": 5,
+        "exact_pct": 100.0
+      },
+      "level_continent": {
+        "n": 7,
+        "exact_pct": 71.4
+      },
+      "tag_synonym": {
+        "n": 2,
+        "exact_pct": 0.0
+      },
+      "tag_units": {
+        "n": 8,
+        "exact_pct": 37.5
+      },
+      "tag_informal": {
+        "n": 3,
+        "exact_pct": 100.0
+      },
+      "tag_three_conditions": {
+        "n": 1,
+        "exact_pct": 0.0
+      },
+      "tag_sort_other": {
+        "n": 2,
+        "exact_pct": 100.0
+      }
+    }
+  }
+}

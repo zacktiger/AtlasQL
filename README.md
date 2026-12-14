@@ -154,6 +154,75 @@ exist, and `tool_choice` is forced so the model cannot answer in prose. Whatever
 comes back is re-validated server-side — parsed by the same Pydantic model, then
 checked against the registry — before it is shown to the user.
 
+### Open-weights models
+
+The model is swappable; the boundary is not. `ATLASQL_PARSER_BACKEND=openai`
+sends the same prompt and the same registry-generated schema to any
+OpenAI-compatible server (llama.cpp, vLLM, Ollama, Hugging Face Inference
+Providers) as `response_format: json_schema`, and the result goes through the
+same validation. llama.cpp compiles the schema into a grammar, so constrained
+decoding does the job strict tool use does for Claude. See `.env.example`.
+
+```bash
+llama-server -m Qwen3.5-4B-Q4_K_M.gguf --reasoning off -c 4096 --port 8080
+ATLASQL_PARSER_BACKEND=openai ATLASQL_PARSER_BASE_URL=http://localhost:8080/v1 \
+ATLASQL_PARSER_MODEL=qwen3.5-4b uvicorn atlasql.api:app
+```
+
+`evals/` scores a model on 100 hand-labelled questions through `parser.translate`,
+the function `/parse` calls, against a registry snapshot (`python
+evals/parse_eval.py --help`; `--summarize` prints the table below, and `--csv evals/results.csv` writes it as [`evals/results.csv`](evals/results.csv)).
+[`evals/RESULTS.md`](evals/RESULTS.md) is the readable version: the ablations, a
+breakdown by kind of question, and every miss with the expected and actual filter
+side by side (`python evals/report.py` regenerates it). Measured
+2026-12-07, Q4_K_M GGUFs on an RTX 2050 (4 GB) via llama.cpp's Vulkan build,
+temperature 0, the schema enforced as a grammar:
+
+| model | exact | level | conditions | p50 / p95 latency | decode tok/s | VRAM | GPU Wh per 1k queries |
+|---|---|---|---|---|---|---|---|
+| Qwen3.5-4B | **87%** | 95% | 91% | 2.0 / 2.8 s | 31 | 3.6 GB | 22 |
+| Arctic-Text2SQL-R1-7B | 77% | 83% | 92% | 5.4 / 8.5 s | 12 | 3.7 GB + CPU | 36 + CPU |
+| Qwen3-4B-Instruct-2507 | 62% | 74% | 86% | 1.7 / 2.4 s | 32 | 3.5 GB | 15 |
+| Llama-3.2-3B-Instruct | 57% | 86% | 72% | 1.4 / 2.0 s | 40 | 3.0 GB | 14 |
+| Qwen3.5-2B | 50% | 92% | 83% | 1.1 / 1.6 s | 59 | 2.0 GB | 10 |
+
+Every model returned a valid filter on all 100. A query costs ~2,350 prompt
+tokens and ~60 output tokens; 99% of the prompt is the fixed system prompt,
+served from llama.cpp's prefix cache, so latency is almost all decoding.
+Arctic, the strongest open 7B on BIRD, does not fit in 4 GB and ran with 20 of
+its layers on the GPU, so its energy figure leaves out the CPU's share. Its
+text-to-SQL training did not carry over: a general 4B model beat it here.
+Qwen3.5-2B's score is mostly `top_n`: asked for no count, it returned 100 (the
+maximum) instead of 10 in 31 cases.
+
+What the ablations showed (`--mode prompt_only | grammar_only`):
+
+- **The grammar is what makes output safe to parse.** With the schema only in the
+  prompt, Qwen3-4B returned a valid filter 27.5% of the time — mostly malformed
+  JSON (`"op">"`, a dropped colon) and empty condition lists. Under the grammar,
+  100%, at no measurable cost per token (35.4 vs 35.1 ms on Qwen3.5-4B).
+- **The grammar alone is not enough.** It fixes the shape but never shows the
+  model what a field means; without the schema's descriptions in the prompt,
+  `level` stayed `"auto"` when the question named a tier (Qwen3-4B: 52.5% vs 80%).
+- **The engine catches some of what the model gets wrong.** Five of Qwen3.5-4B's
+  13 misses name a metric with no data at that tier (`elevation_max` or
+  `elevation_min` for cities, World Bank GDP per capita for states), which comes
+  back as a 422 naming the blocking metric, not a wrong answer. Four more leave
+  `level` at "auto" when the question names continents (the prompt's tier
+  examples list countries, states and cities, not continents; that this is the
+  cause is untested). The silent failures are an invented extra condition and a
+  misread ranking ("highest cities" sorted by population), which is why
+  `/parse` shows the filter for review rather than running it.
+
+Caveats: the questions and their answers were written by the author, and 100
+questions put a 95% interval of roughly ±7 points on a score near 85%. The
+ablations above ran on the first 40. Eleven questions name a tier where the
+asked-for metric is not loaded (e.g. county population); their gold is the
+faithful filter, which the engine would refuse — the ranking is the same
+without them. Not compared against Claude on the same set. GPU energy is board
+power from `nvidia-smi`, not the whole machine. Latency is GPU; the CPU-only
+deploy targets would be slower.
+
 ```bash
 curl -X POST localhost:8000/query -H 'content-type: application/json' -d '{
   "conditions": [
@@ -279,7 +348,8 @@ atlasql/db.py           connections, schema application, metric registry
 atlasql/models.py       GeoFilter / QueryResult / metadata Pydantic models
 atlasql/query.py        GeoFilter -> parameterized SQL, level auto-detection
 atlasql/geometry.py     regions -> simplified GeoJSON for the globe
-atlasql/parser.py       natural language -> GeoFilter via Claude tool use
+atlasql/parser.py       natural language -> GeoFilter (Claude, or an open model via any OpenAI-compatible server)
+evals/                  parser eval: 100 labelled questions, registry snapshot, results
 atlasql/api.py          FastAPI app: the endpoints above, serves frontend/
 atlasql/cli.py          python -m atlasql.cli <command>
 atlasql/etl/            one module per data source, all idempotent

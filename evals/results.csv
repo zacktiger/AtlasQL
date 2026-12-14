@@ -1,0 +1,6 @@
+model,mode,n,valid_pct,exact_pct,level_pct,conditions_pct,ranking_pct,top_n_pct,latency_p50_s,latency_p95_s,latency_max_s,prompt_tokens_mean,completion_tokens_mean,cached_share,decode_tok_s,vram_peak_mib,gpu_wh_per_1k_queries,load_s
+qwen3.5-4b,constrained,100,100.0,87.0,95.0,91.0,93.0,100.0,1.98,2.75,4.99,2364,60.2,0.99,30.7,3664.0,21.84,11.998
+arctic-text2sql-r1-7b,constrained,100,100.0,77.0,83.0,92.0,93.0,99.0,5.4,8.46,11.14,2332,65.0,0.993,11.9,3763.0,36.028,9.622
+qwen3-4b-instruct-2507,constrained,100,100.0,62.0,74.0,86.0,94.0,100.0,1.67,2.35,4.29,2332,52.4,0.993,32.3,3570.0,15.479,5.019
+llama-3.2-3b-instruct,constrained,100,100.0,57.0,86.0,72.0,83.0,100.0,1.41,2.0,3.58,2302,57.0,0.993,40.4,3080.0,13.847,4.921
+qwen3.5-2b,constrained,100,100.0,50.0,92.0,83.0,90.0,66.0,1.05,1.59,3.6,2364,60.5,0.99,59.3,2066.0,9.615,3.362
