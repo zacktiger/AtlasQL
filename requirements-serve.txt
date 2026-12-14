@@ -20,3 +20,7 @@ pydantic==2.11.7
 # unconfigured and the rest of the app is unaffected, but the import must
 # still resolve.
 anthropic==0.120.2
+# /parse with ATLASQL_PARSER_BACKEND=openai: an open-weights model behind any
+# OpenAI-compatible server. Already pulled in by anthropic; named because the
+# parser imports it directly.
+httpx==0.28.1

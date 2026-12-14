@@ -72,6 +72,21 @@ LEVELS = ("continent", "country", "state", "county", "city")
 PREFILTER_MIN_REGIONS = int(os.environ.get("ATLASQL_PREFILTER_MIN_REGIONS", "10000"))
 
 
+# Which model turns natural language into a GeoFilter. "anthropic" is Claude
+# with forced strict tool use. "openai" is any server that speaks the OpenAI
+# chat completions API with `response_format: json_schema` — a local
+# llama.cpp `llama-server`, vLLM, Ollama, or Hugging Face Inference Providers —
+# which is how an open-weights model is plugged in. Whichever backend runs, its
+# output goes through the same server-side validation; see parser.py.
+PARSER_BACKEND = os.environ.get("ATLASQL_PARSER_BACKEND", "anthropic").strip().lower()
+# Only read by the "openai" backend. llama-server's default is
+# http://localhost:8080/v1; Hugging Face's router is https://router.huggingface.co/v1.
+PARSER_BASE_URL = os.environ.get("ATLASQL_PARSER_BASE_URL", "").rstrip("/")
+PARSER_MODEL = os.environ.get("ATLASQL_PARSER_MODEL", "")
+PARSER_API_KEY = os.environ.get("ATLASQL_PARSER_API_KEY") or os.environ.get("HF_TOKEN", "")
+PARSER_TIMEOUT_S = float(os.environ.get("ATLASQL_PARSER_TIMEOUT_S", "60"))
+
+
 def _flag(name: str, default: str) -> bool:
     return os.environ.get(name, default).strip().lower() in {"1", "true", "yes", "on"}
 
